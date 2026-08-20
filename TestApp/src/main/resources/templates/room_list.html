@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>会議室一覧</title>
+</head>
+<body>
+
+<h2>会議室一覧</h2>
+
+<ul>
+    <!-- rooms は MeetingRoomController から渡される -->
+    <li th:each="room : ${rooms}" th:text="${room.name}"></li>
+</ul>
+
+<br>
+<a th:href="@{/reservations/new}">予約登録へ進む</a>
+
+</body>
+</html>
