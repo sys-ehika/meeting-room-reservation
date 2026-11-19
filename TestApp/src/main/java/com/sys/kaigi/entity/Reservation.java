@@ -1,5 +1,6 @@
 package com.sys.kaigi.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -15,6 +16,9 @@ public class Reservation {
     private String reservedBy;
     private String reservedDate;
     private String reservedTime;
+    
+    @Column(name = "meeting_title")
+    private String meetingTitle;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -30,4 +34,8 @@ public class Reservation {
     
     public String getReservedTime() { return reservedTime; }
     public void setReservedTime(String reservedTime) { this.reservedTime = reservedTime; }
+    
+    public String getMeetingTitle() { return meetingTitle; }
+    public void setMeetingTitle(String meetingTitle) { this.meetingTitle = meetingTitle; }
+
 }

@@ -6,6 +6,8 @@ public class ReservationForm {
     private String reservedBy;
     private String reservedDate;
     private String reservedTime;
+    private String meetingTitle;
+
 
     public String getRoomName() { return roomName; }
     public void setRoomName(String roomName) { this.roomName = roomName; }
@@ -18,4 +20,7 @@ public class ReservationForm {
     
     public String getReservedTime() { return reservedTime; }
     public void setReservedTime(String reservedTime) { this.reservedTime = reservedTime; }
+
+    public String getMeetingTitle() { return meetingTitle; }
+    public void setMeetingTitle(String meetingTitle) { this.meetingTitle = meetingTitle; }
 }

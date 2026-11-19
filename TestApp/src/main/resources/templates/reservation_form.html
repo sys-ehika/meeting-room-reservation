@@ -8,6 +8,11 @@
 
 <h2>会議室予約登録フォーム</h2>
 
+<!-- エラーメッセージ表示 -->
+<div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+</div>
+
 <form th:action="@{/reservations}" th:object="${reservationForm}" method="post">
 
     <div>
@@ -20,6 +25,12 @@
 	            </option>
 	        </select> 
 		</div>
+		
+	<div>
+	    <label>会議名：</label>
+	    <input type="text" th:field="*{meetingTitle}" required maxlength="255">
+	</div>	
+		
     <div>
         <label>予約者：</label>
         <input type="text" th:field="*{reservedBy}">
@@ -41,7 +52,7 @@
 	            <option value="01:30">01:30</option>
 	            <option value="02:00">02:00</option>
 	            <option value="02:30">02:30</option>
-	            <option value="03:00">03:00</option>
+	            <option value="03:00">03:00</option>g
 	            <option value="03:30">03:30</option>
 	            <option value="04:00">04:00</option>
 	            <option value="04:30">04:30</option>

@@ -43,6 +43,15 @@ public class ReservationController {
             return "reservation_form";
         }
         
+        //会議室名が入力されていない場合
+        if (form.getMeetingTitle() == null || form.getMeetingTitle().isBlank()) {
+            model.addAttribute("error", "会議名を入力してください");
+            model.addAttribute("reservationForm", form);
+            model.addAttribute("rooms", meetingRoomService.getRooms());
+            return "reservation_form";
+        }
+
+        
      //予約時間が30分刻みかチェック
         String time = form.getReservedTime(); 
 
@@ -77,6 +86,8 @@ public class ReservationController {
         r.setReservedBy(form.getReservedBy());
         r.setReservedDate(form.getReservedDate());
         r.setReservedTime(form.getReservedTime());
+        r.setMeetingTitle(form.getMeetingTitle().trim());
+
 
         reservationService.save(r);
 
@@ -101,7 +112,7 @@ public class ReservationController {
 
         return "reservation_edit";
     }
-    //削除処理
+    //削除処理 postにするべき
     @GetMapping("/reservations/delete/{id}")
     public String deleteReservation(@PathVariable Integer id) {
         reservationService.deleteById(id);
@@ -118,6 +129,8 @@ public class ReservationController {
         r.setReservedBy(form.getReservedBy());
         r.setReservedDate(form.getReservedDate());
         r.setReservedTime(form.getReservedTime());
+        r.setMeetingTitle(form.getMeetingTitle());
+
 
         reservationService.save(r);
 

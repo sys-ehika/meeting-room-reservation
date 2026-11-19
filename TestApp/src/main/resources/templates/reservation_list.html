@@ -12,6 +12,7 @@
     <tr>
         <th>ID</th>
         <th>会議室名</th>
+		<th>会議名</th>
         <th>予約者</th>
         <th>予約日</th>
 		<th>予約時間</th>
@@ -21,6 +22,7 @@
     <tr th:each="r : ${reservations}">
         <td th:text="${r.id}"></td>
         <td th:text="${r.roomName}"></td>
+		<td th:text="${r.meetingTitle}"></td>
         <td th:text="${r.reservedBy}"></td>
         <td th:text="${r.reservedDate}"></td>
 		<td th:text="${r.reservedTime}"></td>
