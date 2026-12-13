@@ -1,5 +1,7 @@
 package com.sys.kaigi.service;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -35,14 +37,10 @@ public class ReservationService {
     }
 
     //重複チェック
-    public boolean isDuplicate(String roomName, String date, String time) {
-
-        List<Reservation> list =
-                repository.findByRoomNameAndReservedDateAndReservedTime(
-                        roomName,
-                        date,
-                        time);
-        //重複を検知
-        return !list.isEmpty();
+    public boolean isDuplicate(Integer roomId, LocalDate date, LocalTime time) {
+        return repository.existsByMeetingRoom_IdAndReservedDateAndReservedTime(
+        roomId,
+        date,
+        time);
     }
 }

@@ -13,14 +13,16 @@
     <p th:text="${error}"></p>
 </div>
 
-<form th:action="@{/reservations}" th:object="${reservationForm}" method="post">
+<form th:action="@{'/reservations/update/' + ${reservation.id}}"
+      th:object="${reservationForm}"
+      method="post">
 
     <div>
 		<label>会議室名：</label>
-	        <select th:field="*{roomName}">
+	        <select th:field="*{roomid}">
 	            <option value="" disabled selected>選択してください</option>
 	            <option th:each="room : ${rooms}"
-	                    th:value="${room.name}"
+	                    th:value="${room.id}"
 	                    th:text="${room.name}">
 	            </option>
 	        </select> 
@@ -52,7 +54,7 @@
 	            <option value="01:30">01:30</option>
 	            <option value="02:00">02:00</option>
 	            <option value="02:30">02:30</option>
-	            <option value="03:00">03:00</option>g
+	            <option value="03:00">03:00</option>
 	            <option value="03:30">03:30</option>
 	            <option value="04:00">04:00</option>
 	            <option value="04:30">04:30</option>

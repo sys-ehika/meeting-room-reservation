@@ -21,7 +21,7 @@
 
     <tr th:each="r : ${reservations}">
         <td th:text="${r.id}"></td>
-        <td th:text="${r.roomName}"></td>
+        <td th:text="${r.meetingRoom.name}"></td>
 		<td th:text="${r.meetingTitle}"></td>
         <td th:text="${r.reservedBy}"></td>
         <td th:text="${r.reservedDate}"></td>
@@ -30,8 +30,9 @@
 		<td>
 	     	 <a th:href="@{'/reservations/edit/' + ${r.id}}">編集</a>
 			 
-			 <a th:href="@{'/reservations/delete/' + ${r.id}}">削除</a>
-
+			 <form th:action="@{'/reservations/delete/' + ${r.id}}" method="post">
+			     <button type="submit">削除</button>
+			 </form>
 		</td>
     </tr>
 </table>

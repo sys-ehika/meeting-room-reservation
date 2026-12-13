@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.sys.kaigi.entity.Reservation;
+import com.sys.kaigi.model.MeetingRoom;
 import com.sys.kaigi.model.ReservationForm;
 import com.sys.kaigi.service.MeetingRoomService;
 import com.sys.kaigi.service.ReservationService;
@@ -35,8 +36,11 @@ public class ReservationController {
     @PostMapping("/reservations")
     public String createReservation(ReservationForm form, Model model) {
     	
-    	//会議室が選択されていない場合
-        if (form.getRoomName() == null || form.getRoomName().isEmpty()) {
+    	//フォームの会議室IDから会議室を取得
+        MeetingRoom room = meetingRoomService.findById(form.getRoomId());
+
+        //会議室IDが未選択またはない場合
+        if (room == null) {
             model.addAttribute("error", "会議室を選択してください");
             model.addAttribute("reservationForm", form);
             model.addAttribute("rooms", meetingRoomService.getRooms());
@@ -53,12 +57,9 @@ public class ReservationController {
 
         
      //予約時間が30分刻みかチェック
-        String time = form.getReservedTime(); 
-
-        if (time != null && !time.isEmpty()) {
-            String[] parts = time.split(":");
-            int minutes = Integer.parseInt(parts[1]);
-
+        if (form.getReservedTime() != null) {
+            int minutes = form.getReservedTime().getMinute();
+            
             //分が 0 または 30 以外ならエラー
             if (minutes != 0 && minutes != 30) {
                 model.addAttribute("error", "予約時間は30分刻みで入力してください");
@@ -70,7 +71,7 @@ public class ReservationController {
 
         //重複していたらフォームに戻す
         if (reservationService.isDuplicate(
-                form.getRoomName(),
+                form.getRoomId(),
                 form.getReservedDate(),
                 form.getReservedTime())) {
 
@@ -82,7 +83,7 @@ public class ReservationController {
 
         //重複していなければ保存
         Reservation r = new Reservation();
-        r.setRoomName(form.getRoomName());
+        r.setMeetingRoom(room); 
         r.setReservedBy(form.getReservedBy());
         r.setReservedDate(form.getReservedDate());
         r.setReservedTime(form.getReservedTime());
@@ -106,14 +107,28 @@ public class ReservationController {
     public String editReservation(@PathVariable Integer id, Model model) {
 
         Reservation reservation = reservationService.findById(id);
+        
+        if (reservation == null) {
+            return "redirect:/reservations";
+        }
 
+        //Entityから画面用フォームに値を移す
+        ReservationForm form = new ReservationForm();
+        form.setRoomId(reservation.getMeetingRoom().getId());
+        form.setReservedBy(reservation.getReservedBy());
+        form.setReservedDate(reservation.getReservedDate());
+        form.setReservedTime(reservation.getReservedTime());
+        form.setMeetingTitle(reservation.getMeetingTitle());
+
+        
         model.addAttribute("reservation", reservation);
+        model.addAttribute("reservationForm", form);
         model.addAttribute("rooms", meetingRoomService.getRooms());
 
         return "reservation_edit";
     }
     //削除処理 postにするべき
-    @GetMapping("/reservations/delete/{id}")
+    @PostMapping("/reservations/delete/{id}")
     public String deleteReservation(@PathVariable Integer id) {
         reservationService.deleteById(id);
         return "redirect:/reservations";
@@ -121,15 +136,44 @@ public class ReservationController {
 
     //更新処理 
     @PostMapping("/reservations/update/{id}")
-    public String updateReservation(@PathVariable Integer id, Reservation form) {
+    public String updateReservation(@PathVariable Integer id, ReservationForm form, Model model) {
 
+    	Reservation reservation = reservationService.findById(id);
+        if (reservation == null) {
+            return "redirect:/reservations";
+        }
+        //フォームの会議室IDから会議室を取得
+        MeetingRoom room = meetingRoomService.findById(form.getRoomId());
+
+        // 会議室IDが未選択またはない場合
+        if (room == null) {
+            model.addAttribute("error", "会議室を選択してください");
+            model.addAttribute("reservation", reservation);
+            model.addAttribute("reservationForm", form);
+            model.addAttribute("rooms", meetingRoomService.getRooms());
+            return "reservation_edit";
+        }
+
+    	
+    	
+    	//会議名が入力されていない場合にエラーを表示する
+        if (form.getMeetingTitle() == null || form.getMeetingTitle().isBlank()) {
+            //編集画面で予約IDと入力内容を保持して戻す
+            model.addAttribute("error", "会議名を入力してください");
+            model.addAttribute("reservation", reservation);
+            model.addAttribute("reservationForm", form);
+            model.addAttribute("rooms", meetingRoomService.getRooms());
+            return "reservation_edit";
+        }
+    	
         Reservation r = reservationService.findById(id);
 
-        r.setRoomName(form.getRoomName());
+        r.setMeetingRoom(room);
         r.setReservedBy(form.getReservedBy());
         r.setReservedDate(form.getReservedDate());
         r.setReservedTime(form.getReservedTime());
-        r.setMeetingTitle(form.getMeetingTitle());
+        //前後にある空白を削除する
+        r.setMeetingTitle(form.getMeetingTitle().trim());
 
 
         reservationService.save(r);

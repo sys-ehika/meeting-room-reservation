@@ -1,25 +1,32 @@
 package com.sys.kaigi.model;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 public class ReservationForm {
 
-    private String roomName;
+	private Integer roomId;
     private String reservedBy;
-    private String reservedDate;
-    private String reservedTime;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate reservedDate;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
+    private LocalTime reservedTime;
     private String meetingTitle;
 
 
-    public String getRoomName() { return roomName; }
-    public void setRoomName(String roomName) { this.roomName = roomName; }
+    public Integer getRoomId() { return roomId; }
+    public void setRoomId(Integer roomId) { this.roomId = roomId; }
 
     public String getReservedBy() { return reservedBy; }
     public void setReservedBy(String reservedBy) { this.reservedBy = reservedBy; }
 
-    public String getReservedDate() { return reservedDate; }
-    public void setReservedDate(String reservedDate) { this.reservedDate = reservedDate; }
+    public LocalDate getReservedDate() { return reservedDate; }
+    public void setReservedDate(LocalDate reservedDate) { this.reservedDate = reservedDate; }
     
-    public String getReservedTime() { return reservedTime; }
-    public void setReservedTime(String reservedTime) { this.reservedTime = reservedTime; }
+    public LocalTime getReservedTime() { return reservedTime; }
+    public void setReservedTime(LocalTime reservedTime) { this.reservedTime = reservedTime; }
 
     public String getMeetingTitle() { return meetingTitle; }
     public void setMeetingTitle(String meetingTitle) { this.meetingTitle = meetingTitle; }
