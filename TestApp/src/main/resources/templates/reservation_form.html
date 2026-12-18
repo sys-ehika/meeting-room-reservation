@@ -13,13 +13,13 @@
     <p th:text="${error}"></p>
 </div>
 
-<form th:action="@{'/reservations/update/' + ${reservation.id}}"
+<form th:action="@{/reservations}"
       th:object="${reservationForm}"
       method="post">
 
     <div>
 		<label>会議室名：</label>
-	        <select th:field="*{roomid}">
+	        <select th:field="*{roomId}">
 	            <option value="" disabled selected>選択してください</option>
 	            <option th:each="room : ${rooms}"
 	                    th:value="${room.id}"
